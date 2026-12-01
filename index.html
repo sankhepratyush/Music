@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FadeLab — Audio Studio</title>
+<style>
+:root{--bg:#090b12;--panel:#121622;--panel2:#191f2d;--line:#293246;--text:#f4f6fb;--muted:#98a2b7;--accent:#a78bfa;--accent2:#6ee7d8;--danger:#ff7188}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#252044 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#12313a 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:28px 22px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#101321;font-size:21px;box-shadow:0 8px 28px #8b7cf044}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 11px;border-radius:30px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-2px;margin:9px 0 12px}.hero p{color:var(--muted);max-width:590px;margin:0}.hero-mark{font-size:62px;opacity:.8}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px}.panel{background:linear-gradient(180deg,#171c2aee,#111622f5);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0002}.panel h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.drop{border:1.5px dashed #59617b;border-radius:16px;padding:24px 16px;text-align:center;background:#a78bfa0a;transition:.2s}.drop.drag{border-color:var(--accent2);background:#6ee7d811}.drop strong{display:block;margin:7px 0 3px}.drop small{color:var(--muted)}.primary,.secondary,.ghost{border-radius:11px;padding:10px 15px;font-weight:700}.primary{background:linear-gradient(120deg,var(--accent),#8c9bff);color:#101321}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.ghost{background:transparent;color:var(--muted);padding:7px 9px}.ghost:hover{color:var(--text);background:#ffffff0b}.drop .primary{margin-top:14px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.toolbar span{font-size:13px;color:var(--muted)}.track-list{display:flex;flex-direction:column;gap:10px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px solid var(--line);border-radius:14px;font-size:13px}
+.track{background:#0d121d;border:1px solid var(--line);border-radius:15px;padding:14px}.track-top{display:flex;align-items:center;gap:11px}.num{width:30px;height:30px;display:grid;place-items:center;background:#a78bfa20;color:#c4b5fd;border-radius:9px;font-weight:800;font-size:12px;flex:none}.track-info{min-width:0;flex:1}.track-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-meta{font-size:12px;color:var(--muted)}.track-actions{display:flex;gap:2px}.track-actions button{font-size:12px}.track-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #252d3d}.control label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:5px}.control input{width:100%;accent-color:var(--accent)}.control input[type=number]{background:#171e2c;border:1px solid var(--line);color:var(--text);padding:6px;border-radius:7px;width:100%}
+.side{display:flex;flex-direction:column;gap:18px}.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.theme{background:#0e1420;border:1px solid var(--line);color:var(--text);padding:11px 10px;border-radius:12px;text-align:left;transition:.2s}.theme:hover,.theme.active{border-color:var(--accent);background:#a78bfa18}.theme b{display:block;font-size:13px}.theme small{color:var(--muted);font-size:11px}.suggestions{margin-top:12px;padding:12px;background:#0d121d;border-radius:12px;color:var(--muted);font-size:12px;min-height:66px}.settings{display:grid;gap:13px}.setting label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}.setting input{width:100%;accent-color:var(--accent)}.setting select{width:100%;background:#0d121d;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px}
+.export{display:grid;gap:10px}.export .primary{width:100%;padding:13px}.status{font-size:12px;color:var(--muted);min-height:18px}.player{width:100%;margin-top:8px;accent-color:var(--accent)}
+footer{margin-top:22px;color:#778197;font-size:11px;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero-mark{display:none}}@media(max-width:540px){.wrap{padding:18px 13px 45px}.hero{align-items:start}.track-controls{grid-template-columns:1fr 1fr}.tag{display:none}.panel{padding:15px}.track-actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">♫</div><span>FadeLab <span style="color:var(--muted);font-weight:500">/ audio studio</span></span></div><div class="tag">100% local · No account needed</div></header>
+<section class="hero"><div><div class="eyebrow">Your sound, your sequence</div><h1>Mix it. Shape it.<br><span style="color:var(--accent)">Make it yours.</span></h1><p>Bring your tracks together, trim the moments you love, add smooth fades and export one seamless audio file.</p></div><div class="hero-mark">♫</div></section>
+<div class="grid">
+<main class="panel">
+<h2>Build your mix</h2><p class="sub">Add multiple audio files, then arrange and fine-tune each track.</p>
+<div class="drop" id="drop"><div style="font-size:27px">⇧</div><strong>Drop your audio files here</strong><small>MP3, WAV, M4A, OGG and other browser-supported formats</small><br><button class="primary" id="browse">＋ Choose audio files</button><input id="files" type="file" accept="audio/*" multiple hidden></div>
+<div class="toolbar"><span id="trackCount">0 tracks added</span><button class="ghost" id="clear">Clear all</button></div>
+<div class="track-list" id="tracks"><div class="empty">Your playlist is empty. Add two or more songs to get started.</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="secondary" id="preview">▶ Preview full mix</button><span class="status" id="previewStatus">Add tracks to preview your mix.</span></div>
+<audio id="player" class="player" controls hidden></audio>
+</main>
+<aside class="side">
+<section class="panel"><h2>Start with a vibe</h2><p class="sub">Choose a theme for mix inspiration.</p><div class="theme-grid" id="themes">
+<button class="theme" data-theme="party"><b>🎉 Party night</b><small>High-energy dance mix</small></button>
+<button class="theme" data-theme="transition"><b>✨ Transitions</b><small>Clean, flowing edits</small></button>
+<button class="theme" data-theme="date"><b>🕯️ Date night</b><small>Soft & romantic</small></button>
+<button class="theme" data-theme="haldi"><b>🌼 Haldi</b><small>Bright, festive beats</small></button>
+<button class="theme" data-theme="mehndi"><b>🌿 Mehndi</b><small>Playful & traditional</small></button>
+<button class="theme" data-theme="cocktail"><b>🥂 Cocktail</b><small>Chic party energy</small></button>
+<button class="theme" data-theme="wedding"><b>💍 Wedding</b><small>Grand celebrations</small></button>
+<button class="theme" data-theme="baby"><b>🧸 Baby shower</b><small>Sweet & joyful</small></button>
+</div><div class="suggestions" id="suggestions">Select a theme to see song and mood suggestions.</div></section>
+<section class="panel"><h2>Mix settings</h2><p class="sub">Set how your tracks flow together.</p><div class="settings">
+<div class="setting"><label>Gap between tracks <b id="gapVal">0.5 sec</b></label><input type="range" id="gap" min="0" max="5" step=".1" value=".5"></div>
+<div class="setting"><label>Master volume <b id="masterVal">100%</b></label><input type="range" id="master" min="0" max="1" step=".01" value="1"></div>
+<div class="setting"><label>Export format</label><select id="format"><option value="wav">WAV · High quality</option></select></div>
+</div></section>
+<section class="panel export"><h2>Export your mix</h2><p class="sub">Create one audio file from your edited playlist.</p><button class="primary" id="export">↓ Render & download WAV</button><div class="status" id="exportStatus">Your audio is processed in this browser. Files are not uploaded.</div></section>
+</aside></div>
+<footer>FadeLab · Audio stays on your device · Only use audio you have permission to edit and share.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);let tracks=[],mixUrl=null,previewCtx=null;
+const fmt=t=>{if(!isFinite(t))return'0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
+const themes={
+party:'Try upbeat dance, pop and Bollywood party tracks. Build energy with short 20–40 second sections and quick transitions.',
+transition:'Use recognisable hooks, keep sections around 10–20 seconds and add a short fade-out/fade-in for smooth handoffs.',
+date:'Try acoustic, R&B, mellow pop and romantic classics. Use longer sections and gentle 2–4 second fades.',
+haldi:'Mix dhol beats, Punjabi/Bollywood celebration songs and colourful dance tracks. Keep the energy cheerful and bright.',
+mehndi:'Try folk-inspired, Punjabi wedding and playful Bollywood songs. Blend lively hooks with a little breathing room.',
+cocktail:'Use lounge, disco, upbeat pop and sleek dance tracks. Build gradually before a high-energy finish.',
+wedding:'Combine a memorable entry song, emotional favourites and big dance-floor anthems. Save the biggest track for the finale.',
+baby:'Choose feel-good pop, gentle acoustic songs and joyful family favourites. Keep volume balanced and transitions soft.'
+};
+function addFiles(files){[...files].filter(f=>f.type.startsWith('audio/')).forEach(file=>{let url=URL.createObjectURL(file),a=new Audio(url);let t={id:crypto.randomUUID(),file,url,a,name:file.name,start:0,end:0,duration:0,fadeIn:1,fadeOut:1,volume:1,ready:false};a.addEventListener('loadedmetadata',()=>{t.duration=a.duration;t.end=a.duration;t.ready=true;render()},{once:true});tracks.push(t)});render()}
+function render(){let el=$('#tracks');$('#trackCount').textContent=tracks.length+' track'+(tracks.length===1?'':'s')+' added';if(!tracks.length){el.innerHTML='<div class="empty">Your playlist is empty. Add two or more songs to get started.</div>';return}
+el.innerHTML=tracks.map((t,i)=>`<article class="track" data-id="${t.id}"><div class="track-top"><div class="num">${String(i+1).padStart(2,'0')}</div><div class="track-info"><div class="track-name" title="${esc(t.name)}">${esc(t.name)}</div><div class="track-meta">${t.ready?fmt(t.end-t.start)+' selected · '+fmt(t.duration)+' total':'Reading audio…'}</div></div><div class="track-actions"><button class="ghost" data-act="up" title="Move up">↑</button><button class="ghost" data-act="down" title="Move down">↓</button><button class="ghost" data-act="remove" title="Remove">✕</button></div></div>
+<div class="track-controls"><div class="control"><label>Trim start <b>${fmt(t.start)}</b></label><input data-key="start" type="range" min="0" max="${t.duration||100}" step=".1" value="${t.start}" ${!t.ready?'disabled':''}></div><div class="control"><label>Trim end <b>${fmt(t.end)}</b></label><input data-key="end" type="range" min="${t.start+.1}" max="${t.duration||100}" step=".1" value="${t.end}" ${!t.ready?'disabled':''}></div><div class="control"><label>Volume <b>${Math.round(t.volume*100)}%</b></label><input data-key="volume" type="range" min="0" max="1" step=".01" value="${t.volume}"></div><div class="control"><label>Fade in <b>${t.fadeIn.toFixed(1)}s</b></label><input data-key="fadeIn" type="range" min="0" max="8" step=".1" value="${t.fadeIn}"></div><div class="control"><label>Fade out <b>${t.fadeOut.toFixed(1)}s</b></label><input data-key="fadeOut" type="range" min="0" max="8" step=".1" value="${t.fadeOut}"></div></div></article>`).join('')}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#tracks').addEventListener('input',e=>{let card=e.target.closest('.track');if(!card)return;let t=tracks.find(x=>x.id===card.dataset.id),k=e.target.dataset.key;if(!t||!k)return;let v=+e.target.value;if(k==='start'){t.start=Math.min(v,t.end-.1)}else if(k==='end'){t.end=Math.max(v,t.start+.1)}else t[k]=v;render()});
+$('#tracks').addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!b)return;let card=b.closest('.track'),i=tracks.findIndex(t=>t.id===card.dataset.id),act=b.dataset.act;if(act==='remove'){URL.revokeObjectURL(tracks[i].url);tracks.splice(i,1)}else if(act==='up'&&i>0)[tracks[i-1],tracks[i]]=[tracks[i],tracks[i-1]];else if(act==='down'&&i<tracks.length-1)[tracks[i+1],tracks[i]]=[tracks[i],tracks[i+1]];render()});
+$('#browse').onclick=()=>$('#files').click();$('#files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('#drop').addEventListener('dragover',e=>{e.preventDefault();$('#drop').classList.add('drag')});$('#drop').addEventListener('dragleave',()=>$('#drop').classList.remove('drag'));$('#drop').addEventListener('drop',e=>{e.preventDefault();$('#drop').classList.remove('drag');addFiles(e.dataTransfer.files)});
+$('#clear').onclick=()=>{tracks.forEach(t=>URL.revokeObjectURL(t.url));tracks=[];render();$('#player').hidden=true;$('#previewStatus').textContent='Playlist cleared.'};
+$('#gap').oninput=e=>$('#gapVal').textContent=(+e.target.value).toFixed(1)+' sec';$('#master').oninput=e=>$('#masterVal').textContent=Math.round(+e.target.value*100)+'%';
+$('#themes').onclick=e=>{let b=e.target.closest('[data-theme]');if(!b)return;document.querySelectorAll('.theme').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#suggestions').textContent=themes[b.dataset.theme]};
+async function decodeTracks(){let C=window.AudioContext||window.webkitAudioContext,ctx=new C();let decoded=[];for(let t of tracks){if(!t.ready)throw Error('Please wait until all tracks finish loading.');let data=await t.file.arrayBuffer();decoded.push(await ctx.decodeAudioData(data.slice(0)))}await ctx.close();return decoded}
+function makeMix(buffers){let rate=buffers[0].sampleRate,channels=Math.max(...buffers.map(b=>b.numberOfChannels)),gap=Math.round(+$ ('#gap').value*rate),length=0;let segments=tracks.map((t,i)=>({t,b:buffers[i],from:Math.floor(t.start*rate),to:Math.min(buffers[i].length,Math.floor(t.end*rate))}));segments.forEach(s=>length+=Math.max(0,s.to-s.from));length+=gap*Math.max(0,segments.length-1);let out=new AudioBuffer({length:Math.max(1,length),numberOfChannels:channels,sampleRate:rate}),pos=0,master=+$ ('#master').value;
+for(let s of segments){let n=Math.max(0,s.to-s.from);for(let ch=0;ch<channels;ch++){let dst=out.getChannelData(ch),src=s.b.getChannelData(Math.min(ch,s.b.numberOfChannels-1));for(let j=0;j<n;j++){let sec=j/rate,remaining=(n-j)/rate,fi=Math.max(.001,s.t.fadeIn),fo=Math.max(.001,s.t.fadeOut);let fade=Math.min(1,s.t.fadeIn?sec/fi:1,s.t.fadeOut?remaining/fo:1);dst[pos+j]+=src[s.from+j]*s.t.volume*master*fade}}pos+=n+gap}return out}
+function wavBlob(buffer){let channels=buffer.numberOfChannels,rate=buffer.sampleRate,len=buffer.length,dataBytes=len*channels*2,ab=new ArrayBuffer(44+dataBytes),v=new DataView(ab);function str(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}str(0,'RIFF');v.setUint32(4,36+dataBytes,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,dataBytes,true);let offset=44,arrays=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));for(let i=0;i<len;i++)for(let c=0;c<channels;c++){let x=Math.max(-1,Math.min(1,arrays[c][i]));v.setInt16(offset,x<0?x*32768:x*32767,true);offset+=2}return new Blob([ab],{type:'audio/wav'})}
+async function renderMix(){if(tracks.length<1)throw Error('Add at least one audio track first.');let decoded=await decodeTracks();return makeMix(decoded)}
+$('#preview').onclick=async()=>{let b=$('#preview');b.disabled=true;$('#previewStatus').textContent='Rendering preview…';try{let mix=await renderMix();let blob=wavBlob(mix);if(mixUrl)URL.revokeObjectURL(mixUrl);mixUrl=URL.createObjectURL(blob);$('#player').src=mixUrl;$('#player').hidden=false;$('#player').play();$('#previewStatus').textContent='Preview ready.'}catch(e){$('#previewStatus').textContent=e.message}finally{b.disabled=false}};
+$('#export').onclick=async()=>{let b=$('#export');b.disabled=true;b.textContent='Rendering…';$('#exportStatus').textContent='Preparing your mix…';try{let mix=await renderMix(),blob=wavBlob(mix),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fadelab-mix.wav';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('#exportStatus').textContent='Your WAV mix is ready and the download has started.'}catch(e){$('#exportStatus').textContent=e.message}finally{b.disabled=false;b.textContent='↓ Render & download WAV'}};
+</script>
+</body></html>
